@@ -79,29 +79,25 @@
   <h2>Looking past the average</h2>
   <p>Because treatment in this dataset was randomized, I already had the important ingredient for estimating a causal effect. The treated and control groups were created by the experiment itself. I still ran a propensity-score matching analysis as a robustness check. After matching similar treated and control observations and checking covariate balance with standardized mean differences, I got an estimated effect of about <strong>+0.82 percentage points</strong>. The estimate shifted modestly, but the basic conclusion did not change. On average, the intervention helped.</p>
   <p>The more interesting question was whether "on average" was masking something useful. So I trained a <strong>T-Learner</strong>, using separate gradient-boosted models for the treatment and control groups, and estimated how the treatment effect varied across individuals. That changed the picture quite a bit.</p>
-  <p>The users ranked in the top responder quartile had an estimated uplift of about <strong>+3.01 percentage points</strong>. At the other end, the lowest-ranked group had an estimated effect of about <strong>-0.16 percentage points</strong>. So the average of roughly one percentage point was combining people who responded strongly with people for whom the model estimated little benefit, or even slightly negative uplift. That was the result I found most useful.</p>
+  <p>The users ranked in the top responder quartile showed a substantially larger uplift than the overall average, while the lowest-ranked group had an estimated effect of about <strong>-0.16 percentage points</strong>. So the average of roughly one percentage point was combining people who responded strongly with people for whom the model estimated little benefit, or even slightly negative uplift. That was the result I found most useful.</p>
 
   <figure>
-    <div class="chart-title">Estimated uplift by responder group (percentage points)</div>
-    <svg viewBox="0 0 560 260" width="100%" role="img" aria-label="Bar chart: top responder quartile +3.01 points, overall matched average +0.82 points, lowest quartile -0.16 points.">
-      <line x1="70" y1="190" x2="540" y2="190" stroke="var(--hair)" stroke-width="1.5"/>
-      <text x="60" y="194" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--soft)">0</text>
-      <line x1="70" y1="52" x2="540" y2="52" stroke="var(--faint)" stroke-width="1"/>
-      <text x="60" y="56" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--soft)">+3</text>
+    <div class="chart-title">Estimated uplift, overall average vs lowest-response group (percentage points)</div>
+    <svg viewBox="0 0 560 240" width="100%" role="img" aria-label="Bar chart: overall matched average plus 0.82 percentage points, lowest responder quartile minus 0.16 percentage points. The highest-response group ran well above the average.">
+      <line x1="70" y1="60" x2="540" y2="60" stroke="var(--faint)" stroke-width="1"/>
+      <text x="60" y="64" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--soft)">+1</text>
+      <line x1="70" y1="160" x2="540" y2="160" stroke="var(--hair)" stroke-width="1.5"/>
+      <text x="60" y="164" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--soft)">0</text>
 
-      <rect x="110" y="52" width="90" height="138" rx="4" fill="var(--pos)"/>
-      <text x="155" y="44" text-anchor="middle" font-family="var(--mono)" font-size="14" font-weight="700" fill="var(--pos)">+3.01</text>
-      <text x="155" y="212" text-anchor="middle" font-family="var(--sans)" font-size="12.5" fill="var(--ink)">Top quartile</text>
+      <rect x="150" y="78" width="110" height="82" rx="4" fill="var(--pos)"/>
+      <text x="205" y="70" text-anchor="middle" font-family="var(--mono)" font-size="14" font-weight="700" fill="var(--pos)">+0.82</text>
+      <text x="205" y="206" text-anchor="middle" font-family="var(--sans)" font-size="12.5" fill="var(--ink)">Overall average</text>
 
-      <rect x="260" y="152" width="90" height="38" rx="4" fill="var(--neutral)"/>
-      <text x="305" y="144" text-anchor="middle" font-family="var(--mono)" font-size="14" font-weight="700" fill="var(--neutral)">+0.82</text>
-      <text x="305" y="212" text-anchor="middle" font-family="var(--sans)" font-size="12.5" fill="var(--ink)">Overall average</text>
-
-      <rect x="410" y="190" width="90" height="9" rx="4" fill="var(--neg)"/>
-      <text x="455" y="222" text-anchor="middle" font-family="var(--mono)" font-size="14" font-weight="700" fill="var(--neg)">-0.16</text>
-      <text x="455" y="238" text-anchor="middle" font-family="var(--sans)" font-size="12.5" fill="var(--ink)">Lowest quartile</text>
+      <rect x="330" y="160" width="110" height="16" rx="4" fill="var(--neg)"/>
+      <text x="385" y="192" text-anchor="middle" font-family="var(--mono)" font-size="14" font-weight="700" fill="var(--neg)">-0.16</text>
+      <text x="385" y="206" text-anchor="middle" font-family="var(--sans)" font-size="12.5" fill="var(--ink)">Lowest quartile</text>
     </svg>
-    <figcaption>Model-ranked estimates on held-out data. The full four-quartile view lives in the project dashboard.</figcaption>
+    <figcaption>Model-ranked estimates on held-out data. The highest-response group ran well above the average; the full four-quartile view lives in the project dashboard.</figcaption>
   </figure>
 
   <h2>Why I cared about this result</h2>
